@@ -1,0 +1,9 @@
+# Advanced/Phase 3 features
+# Install alongside requirements.txt when you need long-term memory,
+# transformer-based dialogue, FAISS vector search, or audio interfaces.
+transformers>=4.35.0
+sentence-transformers>=2.2.2
+faiss-cpu>=1.7.4
+rich>=13.0.0
+colorama>=0.4.6
+sounddevice>=0.4.6
