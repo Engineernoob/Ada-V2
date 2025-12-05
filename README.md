@@ -84,6 +84,15 @@ ada/
    make train
    ```
 
+### Dependency Profiles
+
+- **Base install (`ada/requirements.txt`)** — only `torch` and `numpy` for the lightweight CLI plus AdaCore MLP. Keeps the download small (~100 MB vs multiple GB).
+- **Advanced features (`ada/requirements-phase3.txt`)** — add Hugging Face transformers, FAISS, sentence-transformers, and optional UX/audio helpers. Install alongside the base requirements when you need Phase 2/3 capabilities:
+  ```bash
+  pip install -r ada/requirements-phase3.txt
+  ```
+  This split shortens cold-starts for everyday CLI use while keeping the full toolchain one command away.
+
 ## 🔧 Makefile Commands
 
 | Command | Description |
@@ -186,6 +195,12 @@ Ada: I'm Ada, a conversational AI with my own neural network. I'm designed to le
 - **Copy to `.env` for customization**
 - **Overrides YAML settings**
 - **Development and debug options**
+
+### Performance & Load Toggles
+- `ADA_SKIP_HF_CORE=1` → skip loading Hugging Face transformers (fast CLI startup, falls back to rule-based replies).
+- `ADA_DISABLE_ADANET=1` → disable the AdaNet v3 reinforcement head to avoid sentence-transformers downloads.
+- `ADA_ENABLE_LONG_MEMORY=0` → keep FAISS + embedding indexes idle until you explicitly enable long-term memory.
+- `ADA_ENABLE_REFLECTION=0` → bypass the reflection manager for ultra-lightweight sessions.
 
 ## 🧪 Testing
 
